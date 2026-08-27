@@ -1,0 +1,35 @@
+#!/usr/bin/env sh
+# commit-msg — enforce the commit convention.
+#
+# Installed by scripts/setup-git.sh through core.hooksPath. This file is version
+# controlled, and it is also COPIED into other hook directories: `bd init`
+# mirrors it into .beads/hooks/ and repoints core.hooksPath there.
+#
+# So the repo root is resolved from git, NOT from this file's own directory. A
+# `dirname "$0"/..` derivation is correct only in .githooks/ and silently
+# resolves to `.beads` when the hook is run from .beads/hooks/, which made every
+# commit die with MODULE_NOT_FOUND instead of checking the message.
+#
+# The validator has no dependencies, so this works before any dependency install has
+# run in the clone. Bypass with `git commit --no-verify` when you must.
+
+PKG_ROOT="$(git rev-parse --show-toplevel 2>/dev/null)"
+if [ -z "$PKG_ROOT" ]; then
+  echo "commit-msg hook: not inside a git work tree, cannot locate the validator." >&2
+  exit 1
+fi
+
+VALIDATOR="$PKG_ROOT/scripts/validate-commit-msg.mjs"
+if [ ! -f "$VALIDATOR" ]; then
+  echo "commit-msg hook: validator not found at $VALIDATOR" >&2
+  echo "Run 'bash scripts/setup-git.sh', or bypass this once with --no-verify." >&2
+  exit 1
+fi
+
+if ! command -v node >/dev/null 2>&1; then
+  echo "commit-msg hook: node is not on PATH, cannot check the message." >&2
+  echo "Install node 22+, or bypass this once with --no-verify." >&2
+  exit 1
+fi
+
+exec node "$VALIDATOR" "$1"

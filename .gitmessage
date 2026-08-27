@@ -1,0 +1,67 @@
+feat(scope): summarize the change in the imperative
+
+## Problem
+What is wrong or missing today. State the observable symptom, not the fix.
+
+## Root cause
+The mechanism that produces the problem. Grade it: CONFIRMED, PLAUSIBLE, or
+UNDETERMINED. Cite the code path as path:line, and a git sha when relevant.
+
+## Solution
+What this commit changes, and why this locus is the correct one. Name the
+narrowest boundary that fixes the mechanism.
+
+## Red-green testing
+RED: the assertion that failed before this change, and what HEAD did instead.
+GREEN: the change that makes it pass, and the command that proves it.
+
+## Provenance
+Where this work comes from. Cite the ticket, CR, upstream sha, reference
+package path:line, or the request that asked for it.
+
+## Risks
+Blast radius. Every caller or consumer this change can affect. Any dangerous
+behavior the change must not reintroduce.
+
+## Urgency
+Why this must land now, and the cost of a delay.
+
+; ---------------------------------------------------------------------
+; HEADER: <type>(<scope>): <subject>
+;
+;   type    feat fix docs style refactor perf test build ci chore revert
+;   scope   optional, lower case, for example: extensions, build, deps
+;   !       put before the colon for a breaking change
+;   subject imperative mood, lower case, no final period
+;   The whole header must be 72 characters or less.
+;
+;   Examples:
+;     fix(extensions): stop the loader from dropping the skills path
+;     feat(build)!: replace the release target with an explicit gate
+;
+; ---------------------------------------------------------------------
+; BODY: keep all seven sections, in this order.
+;
+;   Delete no section. If one does not apply, write exactly:
+;       N/A - <the reason it does not apply>
+;   An empty section is a failure. A reason is not.
+;
+; ---------------------------------------------------------------------
+; WRITE THE BODY IN SIMPLIFIED TECHNICAL ENGLISH (ASD-STE100)
+;
+;   - One idea per sentence. Keep sentences to 25 words or less.
+;   - Use the active voice. Name the actor: "the loader drops the path",
+;     not "the path is dropped".
+;   - Use the simplest word that is correct. Use one word for one meaning.
+;   - Write full forms, not contractions. Use "does not", not "doesn't".
+;   - Use the present tense for what the code does now.
+;   - Do not use noun clusters of more than three words.
+;   - Keep body lines to 72 characters or less.
+;   - These rules apply to prose only. Code, identifiers, paths, and
+;     quoted text keep their original form.
+;
+; ---------------------------------------------------------------------
+; The commit-msg hook checks the header shape, the seven sections, and the
+; mechanical parts of the STE rules. Run `bash scripts/setup-git.sh`
+; once per clone if the template or the hook does not load.
+; ---------------------------------------------------------------------
