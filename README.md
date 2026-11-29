@@ -20,6 +20,21 @@ Canonical neutral source for FC-02 semantic contracts
   digests, checks the pinned commit and the tag, and runs the ownership gate
   (exit 0 clean, 1 findings, 2 nothing measured).
 
+## Layout (slice 3)
+
+- `generator/python_target.py` - Python generator target. Reads `schema/` and
+  `CONTRACT_VERSION`, writes the distribution `bindings/python/` (package
+  `fc02_contracts`: one module per schema, a shared `_runtime`, `version`,
+  `__init__` and `pyproject.toml`). Each type is a dataclass with `validate()`,
+  `to_dict()`, a strict `from_dict()` and a module-level `decode_<type>()`
+  that refuses an unknown member, then validates. It refuses a schema keyword
+  outside its subset, and a `$ref` cycle, instead of ignoring them.
+  `python3 generator/python_target.py` writes; `python3 generator/python_target.py --check`
+  exits 1 when a committed binding differs from regeneration (the dirty-diff
+  gate). Bytecode caches under the binding are not content.
+- `bindings/python/` - generated, never hand-edited. Tests:
+  `tests/test_python_target.py` (standard library, Python 3.9+).
+
 ## Layout (slice 4)
 
 - `generator/go_target.py` - Go generator target. Reads `schema/` and
