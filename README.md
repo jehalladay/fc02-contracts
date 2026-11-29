@@ -19,3 +19,13 @@ Canonical neutral source for FC-02 semantic contracts
   `HEAD` and refuses an incomplete tree; `validate [--tag vX.Y.Z]` recomputes the
   digests, checks the pinned commit and the tag, and runs the ownership gate
   (exit 0 clean, 1 findings, 2 nothing measured).
+
+## Layout (slice 4)
+
+- `generator/go_target.py` - Go generator target. Reads `schema/` and
+  `CONTRACT_VERSION`, writes the module `bindings/go/` (one file per schema, a
+  `Validate` method and a strict `Decode<Type>` per type). It refuses a schema
+  keyword outside its subset instead of ignoring it.
+  `python3 generator/go_target.py` writes; `python3 generator/go_target.py --check`
+  exits 1 when a committed binding differs from regeneration (the dirty-diff gate).
+- `bindings/go/` - generated, never hand-edited. Tests: `tests/test_go_target.py`.
