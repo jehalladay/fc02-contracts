@@ -10,3 +10,12 @@ Canonical neutral source for FC-02 semantic contracts
   `x-fc02-semantic-owner` value must resolve through.
 - `scripts/validate_contracts.py` - source gate: `python3 scripts/validate_contracts.py`
   (exit 0 clean, 1 findings, 2 nothing measured). Tests: `python3 -m unittest discover -s tests`.
+
+## Layout (slice 5)
+
+- `release/` - one release manifest per version, `release/vX.Y.Z.json`, pinned
+  to the content commit it digests; `release/README.md` is the release procedure.
+- `scripts/release_manifest.py` - `build` writes the manifest for the content at
+  `HEAD` and refuses an incomplete tree; `validate [--tag vX.Y.Z]` recomputes the
+  digests, checks the pinned commit and the tag, and runs the ownership gate
+  (exit 0 clean, 1 findings, 2 nothing measured).
