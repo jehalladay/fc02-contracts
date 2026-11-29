@@ -57,3 +57,18 @@ Canonical neutral source for FC-02 semantic contracts
   schema with the deliberate JSON Schema subset the schemas use, refuses a
   schema keyword it cannot evaluate, and requires one valid and one
   invalid fixture per schema.
+
+## Conformance (FC02-D01 s.4 items 3-5)
+
+- `conformance/run.py` - the conformance leg. Decodes every `fixtures/v1`
+  input through the committed Python binding and, via `conformance/godriver`
+  (a small Go program on `bindings/go`), through the committed Go binding,
+  then compares the per-fixture accept/reject verdicts with each other and
+  with `expected.schema_valid`. Gate command: `python3 conformance/run.py`
+  (exit 0 all agree, 1 a divergence with one `DIVERGENCE <fixture>` line naming
+  each binding's verdict, 2 nothing measured). It refuses, exit 2, a run with
+  fewer than two bindings, zero compared cases, or a binding that cannot run.
+  Needs a Go toolchain: `FC02_GO`, else `go` on PATH, else `mise exec go -- go`.
+  Tests: `tests/test_conformance.py` seeds one divergence in each binding path
+  (a dropped `id` minimum in the Python and in the Go binding) and proves the
+  run fails naming that binding.
