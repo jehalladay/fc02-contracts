@@ -3,4 +3,4 @@
 package fc02
 
 // ContractVersion is the semantic version of the contract set this binding was generated from.
-const ContractVersion = "1.0.0"
+const ContractVersion = "1.0.1"

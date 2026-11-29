@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "fc02-contracts"
-version = "1.0.0"
+version = "1.0.1"
 description = "Python binding of the FC-02 semantic contracts, generated from schema/"
 requires-python = ">=3.9"
 dependencies = []

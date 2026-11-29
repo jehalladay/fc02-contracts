@@ -39,7 +39,7 @@ def _write(root, rel, text):
 def _content_tree(tmp):
     for part in ("schema", "manifests"):
         shutil.copytree(os.path.join(ROOT, part), os.path.join(tmp, part))
-    shutil.copy(os.path.join(ROOT, "CONTRACT_VERSION"), tmp)
+    _write(tmp, "CONTRACT_VERSION", "1.0.0\n")
     _write(tmp, "fixtures/v1/entity-ref-minimal.json", '{"input": {"kind": "Work", "id": "x"}}\n')
     _write(tmp, "bindings/go/contracts.go", "package contracts\n")
     _write(tmp, "bindings/python/contracts.py", "VERSION = '1.0.0'\n")
