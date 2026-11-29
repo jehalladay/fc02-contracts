@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/jehalladay/fc02-contracts/schema/current-ref.schema.json",
+  "title": "CurrentRef",
+  "description": "A durable reference plus the currentness dimensions a domain owns (FC-02 LLD 5.3). It exists so incarnation and generation live BESIDE the durable id instead of being concatenated into it: the anti-pattern the LLD names is the single overloaded string \"actor-123-runtime-7\". A domain uses only the dimensions it owns and omits the rest.",
+  "type": "object",
+  "required": [
+    "entity"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "entity": {
+      "$ref": "entity-ref.schema.json",
+      "description": "The durable identity. Unchanged across restarts, moves and renames of the subject.",
+      "x-fc02-semantic-owner": "fc02.representation"
+    },
+    "generation": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Monotonic incarnation counter, where the domain defines one. Absent means the domain does not own generation semantics — FC-02 does not invent them.",
+      "x-fc02-semantic-owner": "fc02.representation"
+    },
+    "incarnation_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Identifies THIS incarnation of the subject, distinct from its durable id. A restart at the same locator yields a new incarnation_id and the SAME entity.",
+      "x-fc02-semantic-owner": "fc02.representation"
+    },
+    "lifecycle_class": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The lifecycle character of the referenced subject, where the domain declares one.",
+      "x-fc02-semantic-owner": "fc02.representation"
+    }
+  },
+  "x-fc02-semantic-owner": "fc02.representation"
+}

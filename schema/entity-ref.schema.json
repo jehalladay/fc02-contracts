@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/jehalladay/fc02-contracts/schema/entity-ref.schema.json",
+  "title": "EntityRef",
+  "description": "A typed durable entity reference (FC-02 LLD 5.2): an explicit semantic kind plus an opaque stable id. Path, alias, address, display name, process label and process identifier are NOT members of this type; they are routing attributes and live in a separate field set. additionalProperties is false because another language binding reading this document must not be handed members it cannot interpret.",
+  "type": "object",
+  "required": [
+    "kind",
+    "id"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "kind": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The semantic object class, for example Work, Actor, Organization, Office, Node or RuntimeInstance. Carried verbatim; a consumer must not case-fold it.",
+      "x-fc02-semantic-owner": "fc02.representation"
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Opaque stable identifier. The format is owner-defined and a consumer shall not parse it for semantic meaning unless the owner's contract declares a structure in manifests/id-structures.json.",
+      "x-fc02-semantic-owner": "fc02.representation"
+    },
+    "namespace": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Present only when the owner's identity space requires disambiguation. Owners whose ids are globally unique omit it; an empty string is invalid because it asserts an empty namespace rather than the absence of one.",
+      "x-fc02-semantic-owner": "fc02.representation"
+    }
+  },
+  "x-fc02-semantic-owner": "fc02.representation"
+}

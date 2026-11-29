@@ -1,0 +1,7 @@
+{
+  "contract_major": 1,
+  "description": "The id structures a consumer is PERMITTED to parse, because the owner's contract explicitly defines them. FC02-R003 forbids parsing an opaque id for semantic meaning unless it appears here.",
+  "owner": "beads",
+  "structures": [],
+  "structures_note": "EMPTY BY DESIGN, and the emptiness is the statement. beads ids are opaque: no consumer may infer a prefix, a rig, a type or an ordering from an id's text. An empty list is machine-distinguishable from an absent manifest, which is why the file exists rather than being omitted."
+}

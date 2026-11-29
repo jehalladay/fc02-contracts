@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/jehalladay/fc02-contracts/schema/next-action-ref.schema.json",
+  "title": "NextActionRef",
+  "description": "The typed next-action / recovery reference a producer publishes when a failure or block is recoverable AND the producer knows the permitted next action (FC02-R031). It exists so that the route out of a block travels as MEMBERS rather than as a sentence: a consumer switches on kind and code, and never parses prose. The presence of this reference IS the statement that the condition is recoverable and the route is known — there is deliberately no recoverable boolean, because a second carrier of one fact is what lets two carriers disagree with nothing detecting it. semantic_owner is REQUIRED on every instance, which is how FC02-R031's second clause is enforced structurally: a producer cannot offer a route without naming the authority that permits it, so an unauthorized route cannot be invented in a document that validates. THERE IS DELIBERATELY NO PROSE MEMBER AND NO SUBJECT MEMBER, and both absences are the requirement rather than omissions: FC02-R031 asks for a reference INSTEAD OF prose, so a human sentence carried inside this document would reintroduce exactly the carrier it replaces (the human note stays on the human channel, where it may remain terminal-conditioned); and the surrounding result already names the operation's subjects, so restating one here would be a second carrier of that fact.",
+  "type": "object",
+  "required": [
+    "schema_id",
+    "kind",
+    "code",
+    "semantic_owner"
+  ],
+  "additionalProperties": false,
+  "$comment": "THREE PER-KIND REQUIREMENTS ARE NORMATIVE AND ARE NOT EXPRESSED IN THIS DOCUMENT, so read them here and enforce them in your binding: kind OPERATION requires target_id; kind ESCALATION requires target_id; kind DOCUMENTATION requires route_uri. An operation route with no operation identified is prose with a kind attached; an escalation with no named target is the 'escalate to someone' non-answer FC02-R031 exists to replace; a documentation route is nothing but its route. They live in this annotation rather than in an allOf/if/then block because internal/semantics/fc02's document loader implements a deliberate SUBSET of JSON Schema and REFUSES any document carrying an assertion keyword it cannot evaluate — one undecodable document refuses the whole published set, which is by design, since validating against a keyword you ignore answers a question about a weaker contract. Publishing the conditional as an unreadable assertion would therefore have taken every other contract document down with it (measured: eight tests in that package, and two in cmd/bd). The beads enforcement point is internal/fc02.ValidateNextActionRef, and testdata/fc02/next-action/expected.json records the schema verdict and the binding verdict SEPARATELY for every fixture so the gap between them stays visible rather than implied. Restoring these as real assertions needs allOf/if/then support in that loader, tracked as its own row.",
+  "properties": {
+    "schema_id": {
+      "type": "string",
+      "pattern": "^https://github\\.com/jehalladay/fc02-contracts/schema/next-action-ref\\.schema\\.json$",
+      "description": "The identity of the contract this document conforms to, carried BY the document. Nothing else on the bd wire names its own shape — internal/fc02's classifier has to resolve an injected-key payload against an envelope by preference and report the residue as ambiguous — and naming the shape is what this contract adds. The member name is the one the ownership manifest already uses (schema_id) so a consumer has ONE key to look for; the value is this schema's own $id rather than a second urn spelling, because two names for one contract is the two-carrier defect again. A future incompatible shape takes a new $id and is refused BY IDENTITY here instead of being guessed at from content. The constraint appears as an ANCHORED pattern rather than as const: the two are exactly equivalent for a string, and pattern is a keyword this repository's own document loader implements while const is not.",
+      "x-fc02-semantic-owner": "fc02.representation"
+    },
+    "kind": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The semantic class of the route. The closed set for contract major 1 is OPERATION (invoke a named operation), ESCALATION (hand the block to a named authority) and DOCUMENTATION (read a published route description). OPERATION and ESCALATION are FC02-R031's own two words; DOCUMENTATION is the third because the concrete beads instance of this contract — the bd --json envelope migration notice — is a documentation route, and its recorded defect is that the route it names does not resolve. DELIBERATELY AN OPEN STRING, NOT AN ENUM, exactly as entity-ref's kind and current-ref's lifecycle_class are: FC02-R034 obliges a consumer that meets an unrecognized token to preserve it verbatim and report it unsupported, never to coerce it, and a schema-level enum would make a down-level validator reject a document from a later minor instead. The closed vocabulary lives in the binding, which reports an out-of-set token as UNKNOWN_RAW. See this document's $comment for the per-kind member requirements.",
+      "x-fc02-semantic-owner": "fc02.representation"
+    },
+    "code": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$",
+      "description": "The owner-namespaced stable code naming WHICH next action this is, in the dotted lowercase form this repository's reason codes already use (bd.json.unsupported_contract_major, bd.causal.invalid_identity). It is an identifier and not display text: the message beside it may be reworded, this may not. The pattern requires at least one dot, because an un-namespaced code cannot be attributed to the owner that minted it and two owners would eventually mint the same bare word.",
+      "x-fc02-semantic-owner": "fc02.representation"
+    },
+    "semantic_owner": {
+      "$ref": "semantic-owner-ref.schema.json",
+      "description": "The authority that permits this route (FC-02 LLD 5.4). Required, not optional: FC02-R031 forbids inventing an unauthorized route, and the enforceable form of that prohibition is that a route document has to name who authorized it. A consumer that does not recognize the owner has learned something real — that the route is offered by an authority it does not know — which is a different and far safer state than being handed a route with no provenance at all.",
+      "x-fc02-semantic-owner": "fc02.representation"
+    },
+    "target_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The opaque, owner-defined identifier of the route's target: the operation to invoke for kind OPERATION, the escalation target for kind ESCALATION. With kind above this is exactly FC02-R003's kind-plus-opaque-id pair, promoted to the document's own members because a next-action reference has exactly one target — so no nested entity reference is needed, and no fourth copy of that type is minted. A consumer shall not parse it for semantic meaning: it is subject to the same opacity rule as every other FC-02 id, and beads registers no parseable id structure (manifests/id-structures.json is empty by design). Required for OPERATION and ESCALATION — see this document's $comment, and internal/fc02.ValidateNextActionRef, which enforces it.",
+      "x-fc02-semantic-owner": "fc02.representation"
+    },
+    "route_uri": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:.+",
+      "description": "Where the route is described or reached, as an ABSOLUTE URI. The pattern requires a scheme and therefore refuses a repository-relative path, which is the recorded second defect at this contract's own locus: cmd/bd/output.go's migration notice cites docs/JSON_SCHEMA.md, a path an INSTALLED bd does not possess and a consumer on another machine cannot resolve at all. A reference whose route only resolves inside a source checkout has not published a route. Required when kind is DOCUMENTATION, where the route description is the whole content of the reference — see this document's $comment; optional beside an operation or escalation target, which are already identified by target_id.",
+      "x-fc02-semantic-owner": "fc02.representation"
+    }
+  },
+  "x-fc02-semantic-owner": "fc02.representation"
+}

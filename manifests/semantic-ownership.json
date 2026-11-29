@@ -1,0 +1,33 @@
+{
+  "contract_major": 1,
+  "description": "Semantic-ownership manifest (FC02-D01 s.3, R042). Every consequential schema property and namespace carries an x-fc02-semantic-owner value that must resolve to a namespace declared here. A change touching a namespace requires review approval from every approver listed for it in addition to technical-maintainer review.",
+  "owners": {
+    "beads": {
+      "domain": "Work, Work lifecycle, dependency, concurrency"
+    },
+    "gastown": {
+      "domain": "Organization, Actor, authority, assignment, placement intent"
+    },
+    "forge": {
+      "domain": "build, test, artifact, verification, job execution"
+    },
+    "runtime-infrastructure": {
+      "domain": "Node, process, transport, scheduling, reachability"
+    },
+    "fc02-contract-maintainers": {
+      "domain": "shared representation vocabulary; representation and release integrity only"
+    }
+  },
+  "namespaces": {
+    "fc02.representation": {
+      "description": "Shared representation vocabulary: typed references, currentness dimensions, semantic-owner references and next-action references. Carries no domain fact.",
+      "approvers": [
+        "fc02-contract-maintainers",
+        "beads",
+        "gastown",
+        "forge",
+        "runtime-infrastructure"
+      ]
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/jehalladay/fc02-contracts/schema/semantic-owner-ref.schema.json",
+  "title": "SemanticOwnerRef",
+  "description": "Names the authority that owns a field or concept (FC-02 LLD 5.4). An owner is itself a typed durable reference and never a filesystem path, a working directory or an untyped free string (FC02-R002-c).",
+  "type": "object",
+  "required": [
+    "owner_id",
+    "domain"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "owner_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Stable identifier of the owning authority.",
+      "x-fc02-semantic-owner": "fc02.representation"
+    },
+    "domain": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The domain the owner scopes. An owner_id without its domain does not say what it owns.",
+      "x-fc02-semantic-owner": "fc02.representation"
+    },
+    "authoritative_source_ref": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Optional pointer to the owner-native source contract. May be an owner-defined reference rather than a network URL.",
+      "x-fc02-semantic-owner": "fc02.representation"
+    }
+  },
+  "x-fc02-semantic-owner": "fc02.representation"
+}
