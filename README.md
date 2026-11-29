@@ -64,7 +64,7 @@ Canonical neutral source for FC-02 semantic contracts
   input through the committed Python binding and, via `conformance/godriver`
   (a small Go program on `bindings/go`), through the committed Go binding,
   then compares the per-fixture accept/reject verdicts with each other and
-  with `expected.schema_valid`. Gate command: `python3 conformance/run.py`
+  with `expected.binding_verdict`. Gate command: `python3 conformance/run.py`
   (exit 0 all agree, 1 a divergence with one `DIVERGENCE <fixture>` line naming
   each binding's verdict, 2 nothing measured). It refuses, exit 2, a run with
   fewer than two bindings, zero compared cases, or a binding that cannot run.

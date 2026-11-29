@@ -3,7 +3,7 @@
 
 Every fixture input is decoded by the committed Python binding and by the
 committed Go binding (via conformance/godriver). Per-fixture accept/reject
-verdicts are compared with each other and with expected.schema_valid.
+verdicts are compared with each other and with expected.binding_verdict (REJECT refused, ACCEPT and UNKNOWN_RAW decoded).
 
   python3 conformance/run.py [--root DIR] [--bindings python,go]
 
@@ -35,7 +35,7 @@ def load_cases(root):
                 with open(os.path.join(dirpath, name), encoding="utf-8") as fh:
                     doc = json.load(fh)
                 cases.append({"id": doc["fixture_id"], "schema": doc["schema"],
-                              "input": doc["input"], "expected": doc["expected"]["schema_valid"]})
+                              "input": doc["input"], "expected": doc["expected"]["binding_verdict"] != "REJECT"})
     return cases
 
 
@@ -97,7 +97,7 @@ def compare(cases, verdicts):
         row = {name: v[c["id"]] for name, v in verdicts.items() if c["id"] in v}
         if len(row) != len(verdicts) or len(set(row.values())) > 1 or c["expected"] not in row.values():
             parts = ", ".join("%s=%s" % (n, row.get(n, "missing")) for n in sorted(verdicts))
-            findings.append("%s: %s, expected schema_valid=%s" % (c["id"], parts, c["expected"]))
+            findings.append("%s: %s, expected accepted=%s" % (c["id"], parts, c["expected"]))
     return findings
 
 
