@@ -253,6 +253,37 @@ class Behaviour(unittest.TestCase):
         self.assertEqual(str(ctx.exception), "namespace: shorter than 1")
 
 
+class FixtureCorpus(unittest.TestCase):
+    """fixtures/v1 driven through the committed binding: the Python leg of FC02-D01 s.4 item 3.
+
+    The binding answers for the schema subset, so its verdict must equal expected.schema_valid
+    for every fixture. expected.binding_verdict is recorded separately by the corpus and is
+    not asserted here: the per-kind member rules it encodes live outside the schema document.
+    """
+
+    def test_every_fixture_input_decodes_as_its_expected_schema_verdict(self):
+        fc = _binding()
+        corpus = os.path.join(ROOT, "fixtures", "v1")
+        seen = 0
+        for dirpath, _dirs, names in sorted(os.walk(corpus)):
+            for name in sorted(names):
+                if not name.endswith(".json"):
+                    continue
+                with open(os.path.join(dirpath, name), encoding="utf-8") as fh:
+                    doc = json.load(fh)
+                decoder = getattr(fc, "decode_" + pt.module_name(doc["schema"]))
+                try:
+                    detail = decoder(json.dumps(doc["input"])).to_dict()
+                    accepted = True
+                except fc.ContractViolation as exc:
+                    detail, accepted = str(exc), False
+                self.assertEqual(accepted, doc["expected"]["schema_valid"], "%s: %s" % (doc["fixture_id"], detail))
+                if accepted:
+                    self.assertEqual(detail, doc["input"], doc["fixture_id"])
+                seen += 1
+        self.assertGreaterEqual(seen, 8)
+
+
 class Drift(unittest.TestCase):
     def setUp(self):
         self.tmp = _tree(with_bindings=True)
