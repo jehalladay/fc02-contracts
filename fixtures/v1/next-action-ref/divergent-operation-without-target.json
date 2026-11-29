@@ -1,0 +1,21 @@
+{
+  "x-fc02-semantic-owner": "fc02.representation",
+  "fixture_id": "next-action-ref/divergent-operation-without-target",
+  "schema": "next-action-ref.schema.json",
+  "requirement": "FC02-R031",
+  "rationale": "The per-kind member rule lives in the binding, not in the schema document, because the document loader refuses keywords it cannot evaluate.",
+  "input": {
+    "schema_id": "https://github.com/jehalladay/fc02-contracts/schema/next-action-ref.schema.json",
+    "kind": "OPERATION",
+    "code": "beads.dep.retry_when_ready",
+    "semantic_owner": {
+      "owner_id": "beads",
+      "domain": "Work, Work lifecycle, dependency, concurrency"
+    }
+  },
+  "expected": {
+    "schema_valid": true,
+    "binding_verdict": "REJECT",
+    "semantic": "Schema accepts; the binding rejects: an operation route with no operation identified is prose with a kind attached."
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "x-fc02-semantic-owner": "fc02.representation",
+  "fixture_id": "entity-ref/invalid-extra-member",
+  "schema": "entity-ref.schema.json",
+  "requirement": "FC02-R001",
+  "rationale": "Path is a routing attribute, not a member of the typed reference. Closure keeps a binding from being handed members it cannot interpret.",
+  "input": {
+    "kind": "Work",
+    "id": "w-1",
+    "path": "/var/w-1"
+  },
+  "expected": {
+    "schema_valid": false,
+    "binding_verdict": "REJECT",
+    "semantic": "Refused: additionalProperties is false, so unknown members are rejected.",
+    "schema_findings": [
+      "additionalProperties"
+    ]
+  }
+}

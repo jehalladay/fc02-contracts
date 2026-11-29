@@ -1,0 +1,21 @@
+{
+  "x-fc02-semantic-owner": "fc02.representation",
+  "fixture_id": "next-action-ref/divergent-documentation-without-route",
+  "schema": "next-action-ref.schema.json",
+  "requirement": "FC02-R031",
+  "rationale": "A documentation route without route_uri has no content at all.",
+  "input": {
+    "schema_id": "https://github.com/jehalladay/fc02-contracts/schema/next-action-ref.schema.json",
+    "kind": "DOCUMENTATION",
+    "code": "fc02.docs.envelope_migration",
+    "semantic_owner": {
+      "owner_id": "fc02-contract-maintainers",
+      "domain": "shared representation vocabulary; representation and release integrity only"
+    }
+  },
+  "expected": {
+    "schema_valid": true,
+    "binding_verdict": "REJECT",
+    "semantic": "Schema accepts; the binding rejects: the documentation route carries no route."
+  }
+}

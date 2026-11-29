@@ -1,0 +1,25 @@
+{
+  "x-fc02-semantic-owner": "fc02.representation",
+  "fixture_id": "next-action-ref/invalid-foreign-schema-id",
+  "schema": "next-action-ref.schema.json",
+  "requirement": "FC02-R031",
+  "rationale": "A future incompatible shape takes a new identity and is refused by identity, not guessed from content.",
+  "input": {
+    "schema_id": "https://github.com/jehalladay/fc02-contracts/schema/entity-ref.schema.json",
+    "kind": "OPERATION",
+    "code": "beads.dep.retry_when_ready",
+    "semantic_owner": {
+      "owner_id": "beads",
+      "domain": "Work, Work lifecycle, dependency, concurrency"
+    },
+    "target_id": "bd-update-retry"
+  },
+  "expected": {
+    "schema_valid": false,
+    "binding_verdict": "REJECT",
+    "semantic": "Refused: the schema_id names a different contract.",
+    "schema_findings": [
+      "pattern"
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "x-fc02-semantic-owner": "fc02.representation",
+  "fixture_id": "entity-ref/invalid-empty-namespace",
+  "schema": "entity-ref.schema.json",
+  "requirement": "FC02-R003",
+  "rationale": "An empty string asserts an empty namespace rather than the absence of one, so it is refused.",
+  "input": {
+    "kind": "Work",
+    "id": "w-1",
+    "namespace": ""
+  },
+  "expected": {
+    "schema_valid": false,
+    "binding_verdict": "REJECT",
+    "semantic": "Refused: namespace, when present, must be non-empty.",
+    "schema_findings": [
+      "minLength"
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "x-fc02-semantic-owner": "fc02.representation",
+  "fixture_id": "next-action-ref/valid-operation",
+  "schema": "next-action-ref.schema.json",
+  "requirement": "FC02-R031",
+  "rationale": "A recoverable block with a known permitted operation travels as members: kind, code, authority and target.",
+  "input": {
+    "schema_id": "https://github.com/jehalladay/fc02-contracts/schema/next-action-ref.schema.json",
+    "kind": "OPERATION",
+    "code": "beads.dep.retry_when_ready",
+    "semantic_owner": {
+      "owner_id": "beads",
+      "domain": "Work, Work lifecycle, dependency, concurrency"
+    },
+    "target_id": "bd-update-retry"
+  },
+  "expected": {
+    "schema_valid": true,
+    "binding_verdict": "ACCEPT",
+    "semantic": "Invoke the named operation; the beads authority permits the route."
+  }
+}

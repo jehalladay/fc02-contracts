@@ -1,0 +1,23 @@
+{
+  "x-fc02-semantic-owner": "fc02.representation",
+  "fixture_id": "next-action-ref/valid-operation-with-route-uri",
+  "schema": "next-action-ref.schema.json",
+  "requirement": "FC02-R031",
+  "rationale": "route_uri is optional beside an operation target, which target_id already identifies.",
+  "input": {
+    "schema_id": "https://github.com/jehalladay/fc02-contracts/schema/next-action-ref.schema.json",
+    "kind": "OPERATION",
+    "code": "beads.dep.retry_when_ready",
+    "semantic_owner": {
+      "owner_id": "beads",
+      "domain": "Work, Work lifecycle, dependency, concurrency"
+    },
+    "target_id": "bd-update-retry",
+    "route_uri": "https://github.com/jehalladay/fc02-contracts/blob/main/README.md"
+  },
+  "expected": {
+    "schema_valid": true,
+    "binding_verdict": "ACCEPT",
+    "semantic": "Invoke the named operation; the optional URI describes the route."
+  }
+}

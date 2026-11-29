@@ -1,0 +1,22 @@
+{
+  "x-fc02-semantic-owner": "fc02.representation",
+  "fixture_id": "current-ref/invalid-negative-generation",
+  "schema": "current-ref.schema.json",
+  "requirement": "FC02-R001",
+  "rationale": "The incarnation counter is monotonic from zero; a negative value is not a generation.",
+  "input": {
+    "entity": {
+      "kind": "Node",
+      "id": "n-1"
+    },
+    "generation": -1
+  },
+  "expected": {
+    "schema_valid": false,
+    "binding_verdict": "REJECT",
+    "semantic": "Refused: generation must be at least 0.",
+    "schema_findings": [
+      "minimum"
+    ]
+  }
+}

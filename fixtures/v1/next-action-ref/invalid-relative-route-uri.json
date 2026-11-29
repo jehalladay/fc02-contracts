@@ -1,0 +1,25 @@
+{
+  "x-fc02-semantic-owner": "fc02.representation",
+  "fixture_id": "next-action-ref/invalid-relative-route-uri",
+  "schema": "next-action-ref.schema.json",
+  "requirement": "FC02-R031",
+  "rationale": "The recorded defect at this contract's own locus: a repository-relative path an installed consumer cannot resolve has not published a route.",
+  "input": {
+    "schema_id": "https://github.com/jehalladay/fc02-contracts/schema/next-action-ref.schema.json",
+    "kind": "DOCUMENTATION",
+    "code": "fc02.docs.envelope_migration",
+    "semantic_owner": {
+      "owner_id": "fc02-contract-maintainers",
+      "domain": "shared representation vocabulary; representation and release integrity only"
+    },
+    "route_uri": "docs/JSON_SCHEMA.md"
+  },
+  "expected": {
+    "schema_valid": false,
+    "binding_verdict": "REJECT",
+    "semantic": "Refused: route_uri must be an absolute URI with a scheme.",
+    "schema_findings": [
+      "pattern"
+    ]
+  }
+}

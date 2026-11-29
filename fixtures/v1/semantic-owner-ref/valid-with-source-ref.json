@@ -1,0 +1,17 @@
+{
+  "x-fc02-semantic-owner": "fc02.representation",
+  "fixture_id": "semantic-owner-ref/valid-with-source-ref",
+  "schema": "semantic-owner-ref.schema.json",
+  "requirement": "FC02-R002-c",
+  "rationale": "The optional pointer to the owner-native contract may be owner-defined rather than a network URL.",
+  "input": {
+    "owner_id": "forge",
+    "domain": "build, test, artifact, verification, job execution",
+    "authoritative_source_ref": "forge:contracts/fc02"
+  },
+  "expected": {
+    "schema_valid": true,
+    "binding_verdict": "ACCEPT",
+    "semantic": "The forge authority with an owner-defined source contract pointer."
+  }
+}

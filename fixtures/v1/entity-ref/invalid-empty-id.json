@@ -1,0 +1,19 @@
+{
+  "x-fc02-semantic-owner": "fc02.representation",
+  "fixture_id": "entity-ref/invalid-empty-id",
+  "schema": "entity-ref.schema.json",
+  "requirement": "FC02-R003",
+  "rationale": "An empty id asserts an identity that does not exist, so minLength refuses it.",
+  "input": {
+    "kind": "Work",
+    "id": ""
+  },
+  "expected": {
+    "schema_valid": false,
+    "binding_verdict": "REJECT",
+    "semantic": "Refused: an empty id is not a stable identifier.",
+    "schema_findings": [
+      "minLength"
+    ]
+  }
+}

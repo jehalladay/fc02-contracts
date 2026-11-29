@@ -1,0 +1,21 @@
+{
+  "x-fc02-semantic-owner": "fc02.representation",
+  "fixture_id": "next-action-ref/divergent-escalation-without-target",
+  "schema": "next-action-ref.schema.json",
+  "requirement": "FC02-R031",
+  "rationale": "An escalation with no named target is the escalate-to-someone non-answer this contract exists to replace.",
+  "input": {
+    "schema_id": "https://github.com/jehalladay/fc02-contracts/schema/next-action-ref.schema.json",
+    "kind": "ESCALATION",
+    "code": "gastown.authority.blocked_assignment",
+    "semantic_owner": {
+      "owner_id": "gastown",
+      "domain": "Organization, Actor, authority, assignment, placement intent"
+    }
+  },
+  "expected": {
+    "schema_valid": true,
+    "binding_verdict": "REJECT",
+    "semantic": "Schema accepts; the binding rejects: the escalation names no target authority id."
+  }
+}

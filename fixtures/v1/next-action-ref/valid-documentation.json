@@ -1,0 +1,22 @@
+{
+  "x-fc02-semantic-owner": "fc02.representation",
+  "fixture_id": "next-action-ref/valid-documentation",
+  "schema": "next-action-ref.schema.json",
+  "requirement": "FC02-R031",
+  "rationale": "A documentation route is nothing but its route, so the absolute route_uri is its content.",
+  "input": {
+    "schema_id": "https://github.com/jehalladay/fc02-contracts/schema/next-action-ref.schema.json",
+    "kind": "DOCUMENTATION",
+    "code": "fc02.docs.envelope_migration",
+    "semantic_owner": {
+      "owner_id": "fc02-contract-maintainers",
+      "domain": "shared representation vocabulary; representation and release integrity only"
+    },
+    "route_uri": "https://github.com/jehalladay/fc02-contracts/blob/main/README.md"
+  },
+  "expected": {
+    "schema_valid": true,
+    "binding_verdict": "ACCEPT",
+    "semantic": "Read the published route description at the absolute URI."
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "x-fc02-semantic-owner": "fc02.representation",
+  "fixture_id": "semantic-owner-ref/invalid-missing-domain",
+  "schema": "semantic-owner-ref.schema.json",
+  "requirement": "FC02-R002-c",
+  "rationale": "An owner_id without its domain does not say what it owns.",
+  "input": {
+    "owner_id": "beads"
+  },
+  "expected": {
+    "schema_valid": false,
+    "binding_verdict": "REJECT",
+    "semantic": "Refused: domain is required beside owner_id.",
+    "schema_findings": [
+      "required"
+    ]
+  }
+}

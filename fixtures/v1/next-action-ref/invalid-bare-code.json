@@ -1,0 +1,25 @@
+{
+  "x-fc02-semantic-owner": "fc02.representation",
+  "fixture_id": "next-action-ref/invalid-bare-code",
+  "schema": "next-action-ref.schema.json",
+  "requirement": "FC02-R031",
+  "rationale": "An un-namespaced code cannot be attributed to the owner that minted it.",
+  "input": {
+    "schema_id": "https://github.com/jehalladay/fc02-contracts/schema/next-action-ref.schema.json",
+    "kind": "OPERATION",
+    "code": "retry",
+    "semantic_owner": {
+      "owner_id": "beads",
+      "domain": "Work, Work lifecycle, dependency, concurrency"
+    },
+    "target_id": "bd-update-retry"
+  },
+  "expected": {
+    "schema_valid": false,
+    "binding_verdict": "REJECT",
+    "semantic": "Refused: the code requires an owner namespace and at least one dot.",
+    "schema_findings": [
+      "pattern"
+    ]
+  }
+}

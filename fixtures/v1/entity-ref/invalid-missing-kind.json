@@ -1,0 +1,18 @@
+{
+  "x-fc02-semantic-owner": "fc02.representation",
+  "fixture_id": "entity-ref/invalid-missing-kind",
+  "schema": "entity-ref.schema.json",
+  "requirement": "FC02-R003",
+  "rationale": "A reference without its semantic kind is an untyped id and is refused.",
+  "input": {
+    "id": "w-83f2"
+  },
+  "expected": {
+    "schema_valid": false,
+    "binding_verdict": "REJECT",
+    "semantic": "Refused: the typed reference requires the kind member.",
+    "schema_findings": [
+      "required"
+    ]
+  }
+}

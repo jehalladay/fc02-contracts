@@ -29,3 +29,16 @@ Canonical neutral source for FC-02 semantic contracts
   `python3 generator/go_target.py` writes; `python3 generator/go_target.py --check`
   exits 1 when a committed binding differs from regeneration (the dirty-diff gate).
 - `bindings/go/` - generated, never hand-edited. Tests: `tests/test_go_target.py`.
+## Fixtures (slice 2)
+
+- `fixtures/v1/` - golden fixture corpus (FC02-D01 s.5): one JSON document
+  per case with the canonical `input`, the `expected` semantic
+  interpretation (`schema_valid` and `binding_verdict` recorded
+  separately so divergence stays visible), the requirement identifier and
+  the rationale.
+- `scripts/validate_fixtures.py` - fixtures gate:
+  `python3 scripts/validate_fixtures.py` (exit 0 clean, 1 findings,
+  2 nothing measured). It evaluates every fixture input against its named
+  schema with the deliberate JSON Schema subset the schemas use, refuses a
+  schema keyword it cannot evaluate, and requires one valid and one
+  invalid fixture per schema.

@@ -1,0 +1,21 @@
+{
+  "x-fc02-semantic-owner": "fc02.representation",
+  "fixture_id": "current-ref/invalid-nested-entity-empty-id",
+  "schema": "current-ref.schema.json",
+  "requirement": "FC02-R003",
+  "rationale": "The nested reference is validated through its own schema; the ref chain enforces entity-ref rules inside current-ref.",
+  "input": {
+    "entity": {
+      "kind": "Node",
+      "id": ""
+    }
+  },
+  "expected": {
+    "schema_valid": false,
+    "binding_verdict": "REJECT",
+    "semantic": "Refused: the nested entity id fails the entity-ref minLength rule.",
+    "schema_findings": [
+      "minLength"
+    ]
+  }
+}

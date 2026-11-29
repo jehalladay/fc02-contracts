@@ -1,0 +1,20 @@
+{
+  "x-fc02-semantic-owner": "fc02.representation",
+  "fixture_id": "semantic-owner-ref/invalid-extra-member",
+  "schema": "semantic-owner-ref.schema.json",
+  "requirement": "FC02-R002-c",
+  "rationale": "An owner is never a filesystem path or a working directory; closure refuses such members.",
+  "input": {
+    "owner_id": "beads",
+    "domain": "Work",
+    "cwd": "/workplace"
+  },
+  "expected": {
+    "schema_valid": false,
+    "binding_verdict": "REJECT",
+    "semantic": "Refused: cwd is not a member of the owner reference.",
+    "schema_findings": [
+      "additionalProperties"
+    ]
+  }
+}

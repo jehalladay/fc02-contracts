@@ -1,0 +1,24 @@
+{
+  "x-fc02-semantic-owner": "fc02.representation",
+  "fixture_id": "next-action-ref/invalid-missing-schema-id",
+  "schema": "next-action-ref.schema.json",
+  "requirement": "FC02-R031",
+  "rationale": "The document names its own shape; nothing else on the wire does.",
+  "input": {
+    "kind": "OPERATION",
+    "code": "beads.dep.retry_when_ready",
+    "semantic_owner": {
+      "owner_id": "beads",
+      "domain": "Work, Work lifecycle, dependency, concurrency"
+    },
+    "target_id": "bd-update-retry"
+  },
+  "expected": {
+    "schema_valid": false,
+    "binding_verdict": "REJECT",
+    "semantic": "Refused: schema_id is required.",
+    "schema_findings": [
+      "required"
+    ]
+  }
+}

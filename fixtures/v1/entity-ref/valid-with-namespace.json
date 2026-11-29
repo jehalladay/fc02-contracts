@@ -1,0 +1,17 @@
+{
+  "x-fc02-semantic-owner": "fc02.representation",
+  "fixture_id": "entity-ref/valid-with-namespace",
+  "schema": "entity-ref.schema.json",
+  "requirement": "FC02-R003",
+  "rationale": "An owner whose identity space needs disambiguation adds a namespace member beside the id.",
+  "input": {
+    "kind": "Actor",
+    "id": "polecat-9",
+    "namespace": "gastown/offices"
+  },
+  "expected": {
+    "schema_valid": true,
+    "binding_verdict": "ACCEPT",
+    "semantic": "A durable Actor reference disambiguated by the owner-defined namespace member."
+  }
+}

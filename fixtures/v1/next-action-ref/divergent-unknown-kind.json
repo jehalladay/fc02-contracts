@@ -1,0 +1,21 @@
+{
+  "x-fc02-semantic-owner": "fc02.representation",
+  "fixture_id": "next-action-ref/divergent-unknown-kind",
+  "schema": "next-action-ref.schema.json",
+  "requirement": "FC02-R034",
+  "rationale": "A consumer that meets an unrecognized token preserves it verbatim and reports it unsupported; it never coerces it.",
+  "input": {
+    "schema_id": "https://github.com/jehalladay/fc02-contracts/schema/next-action-ref.schema.json",
+    "kind": "REMEDIATION",
+    "code": "fc02.docs.envelope_migration",
+    "semantic_owner": {
+      "owner_id": "fc02-contract-maintainers",
+      "domain": "shared representation vocabulary; representation and release integrity only"
+    }
+  },
+  "expected": {
+    "schema_valid": true,
+    "binding_verdict": "UNKNOWN_RAW",
+    "semantic": "Schema accepts the open string; the binding reports the out-of-set kind as UNKNOWN_RAW."
+  }
+}

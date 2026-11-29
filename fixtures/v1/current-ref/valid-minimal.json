@@ -1,0 +1,18 @@
+{
+  "x-fc02-semantic-owner": "fc02.representation",
+  "fixture_id": "current-ref/valid-minimal",
+  "schema": "current-ref.schema.json",
+  "requirement": "FC02-R001",
+  "rationale": "A domain that owns no currentness dimension publishes the durable entity alone.",
+  "input": {
+    "entity": {
+      "kind": "Node",
+      "id": "node-4"
+    }
+  },
+  "expected": {
+    "schema_valid": true,
+    "binding_verdict": "ACCEPT",
+    "semantic": "A durable Node reference with no currentness dimensions claimed."
+  }
+}

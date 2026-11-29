@@ -1,0 +1,22 @@
+{
+  "x-fc02-semantic-owner": "fc02.representation",
+  "fixture_id": "next-action-ref/valid-escalation",
+  "schema": "next-action-ref.schema.json",
+  "requirement": "FC02-R031",
+  "rationale": "An escalation names its target authority instead of saying escalate to someone.",
+  "input": {
+    "schema_id": "https://github.com/jehalladay/fc02-contracts/schema/next-action-ref.schema.json",
+    "kind": "ESCALATION",
+    "code": "gastown.authority.blocked_assignment",
+    "semantic_owner": {
+      "owner_id": "gastown",
+      "domain": "Organization, Actor, authority, assignment, placement intent"
+    },
+    "target_id": "office-steward-queue"
+  },
+  "expected": {
+    "schema_valid": true,
+    "binding_verdict": "ACCEPT",
+    "semantic": "Hand the block to the named escalation target under the gastown authority."
+  }
+}

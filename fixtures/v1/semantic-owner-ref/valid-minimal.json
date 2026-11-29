@@ -1,0 +1,16 @@
+{
+  "x-fc02-semantic-owner": "fc02.representation",
+  "fixture_id": "semantic-owner-ref/valid-minimal",
+  "schema": "semantic-owner-ref.schema.json",
+  "requirement": "FC02-R002-c",
+  "rationale": "An owner is a typed durable reference: a stable owner id plus the domain it scopes.",
+  "input": {
+    "owner_id": "beads",
+    "domain": "Work, Work lifecycle, dependency, concurrency"
+  },
+  "expected": {
+    "schema_valid": true,
+    "binding_verdict": "ACCEPT",
+    "semantic": "The beads authority named with the Work domain it owns."
+  }
+}

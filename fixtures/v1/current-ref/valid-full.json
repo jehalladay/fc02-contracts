@@ -1,0 +1,21 @@
+{
+  "x-fc02-semantic-owner": "fc02.representation",
+  "fixture_id": "current-ref/valid-full",
+  "schema": "current-ref.schema.json",
+  "requirement": "FC02-R001",
+  "rationale": "Incarnation and generation live beside the durable id instead of being concatenated into it.",
+  "input": {
+    "entity": {
+      "kind": "RuntimeInstance",
+      "id": "ri-7"
+    },
+    "generation": 3,
+    "incarnation_id": "inc-2026-11-29-01",
+    "lifecycle_class": "restartable"
+  },
+  "expected": {
+    "schema_valid": true,
+    "binding_verdict": "ACCEPT",
+    "semantic": "The same durable entity across restarts; generation 3 and a distinct incarnation id identify this run."
+  }
+}

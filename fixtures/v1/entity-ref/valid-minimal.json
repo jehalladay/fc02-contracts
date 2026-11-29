@@ -1,0 +1,16 @@
+{
+  "x-fc02-semantic-owner": "fc02.representation",
+  "fixture_id": "entity-ref/valid-minimal",
+  "schema": "entity-ref.schema.json",
+  "requirement": "FC02-R003",
+  "rationale": "The minimal typed reference is the semantic kind plus an opaque stable id and nothing else.",
+  "input": {
+    "kind": "Work",
+    "id": "w-83f2"
+  },
+  "expected": {
+    "schema_valid": true,
+    "binding_verdict": "ACCEPT",
+    "semantic": "A durable reference to a Work entity. The id text carries no parseable meaning."
+  }
+}

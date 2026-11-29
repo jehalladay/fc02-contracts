@@ -1,0 +1,18 @@
+{
+  "x-fc02-semantic-owner": "fc02.representation",
+  "fixture_id": "current-ref/invalid-missing-entity",
+  "schema": "current-ref.schema.json",
+  "requirement": "FC02-R001",
+  "rationale": "Currentness dimensions without the durable identity they qualify are meaningless.",
+  "input": {
+    "generation": 1
+  },
+  "expected": {
+    "schema_valid": false,
+    "binding_verdict": "REJECT",
+    "semantic": "Refused: entity is the required durable identity.",
+    "schema_findings": [
+      "required"
+    ]
+  }
+}

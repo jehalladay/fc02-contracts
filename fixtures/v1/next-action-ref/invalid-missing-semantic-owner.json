@@ -1,0 +1,21 @@
+{
+  "x-fc02-semantic-owner": "fc02.representation",
+  "fixture_id": "next-action-ref/invalid-missing-semantic-owner",
+  "schema": "next-action-ref.schema.json",
+  "requirement": "FC02-R031",
+  "rationale": "A route cannot be offered without naming the authority that permits it.",
+  "input": {
+    "schema_id": "https://github.com/jehalladay/fc02-contracts/schema/next-action-ref.schema.json",
+    "kind": "OPERATION",
+    "code": "beads.dep.retry_when_ready",
+    "target_id": "bd-update-retry"
+  },
+  "expected": {
+    "schema_valid": false,
+    "binding_verdict": "REJECT",
+    "semantic": "Refused: semantic_owner is required on every instance.",
+    "schema_findings": [
+      "required"
+    ]
+  }
+}
