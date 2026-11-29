@@ -1,0 +1,38 @@
+{
+  "compatibility": {
+    "classification": "initial",
+    "required_consumer_minimum_version": "1.0.0"
+  },
+  "complete": true,
+  "contract_version": "1.0.0",
+  "digests": {
+    "bindings_go": {
+      "files": 6,
+      "path": "bindings/go",
+      "sha256": "fa7daffb3fbb0b16807d04e40dcedce787281b2bfe60557f95c5f5f5f0579d30"
+    },
+    "bindings_python": {
+      "files": 8,
+      "path": "bindings/python",
+      "sha256": "09b0b481c255ceecf6065b418854a16a880670fa1cc1fc9678b8466b614f9c7c"
+    },
+    "fixtures": {
+      "files": 28,
+      "path": "fixtures/v1",
+      "sha256": "5fcdb5f293197819302c8972e8716e76c72e370c6e96d190581c64e4590538f8"
+    },
+    "ownership_manifest": {
+      "files": 1,
+      "path": "manifests/semantic-ownership.json",
+      "sha256": "4b1f8eef00c4e3e89508911cbe68fb3dcfba0153960af43e5bf82028d9689f0b"
+    },
+    "schema": {
+      "files": 4,
+      "path": "schema",
+      "sha256": "99294ad241b34c883630c7acaf35da6cf3af9c4bfd30b9ec5ebb75347f1d4e40"
+    }
+  },
+  "manifest_schema": "fc02-contracts.release-manifest/v1",
+  "source_commit": "79bc5bac5ae1dc3a30b255e652c80335b86dbe44",
+  "tag": "v1.0.0"
+}
