@@ -23,11 +23,14 @@ Source: schema/next-action-ref.schema.json ($id
 https://github.com/jehalladay/fc02-contracts/schema/next-action-ref.schema.json).
 
 Normative note carried from the schema: THREE PER-KIND REQUIREMENTS ARE
-NORMATIVE AND ARE NOT EXPRESSED IN THIS DOCUMENT, so read them here and
-enforce them in your binding: kind OPERATION requires target_id; kind
-ESCALATION requires target_id; kind DOCUMENTATION requires route_uri. An
-operation route with no operation identified is prose with a kind attached;
-an escalation with no named target is the 'escalate to someone' non-answer
+NORMATIVE AND ARE NOT JSON SCHEMA ASSERTIONS; the x-fc02-requires-when
+annotation at the root of this document states them as data, and the
+generated Go and Python bindings enforce them (a binding that enforces them
+rejects what the schema alone accepts, and fixtures/v1 records that as
+binding_verdict REJECT): kind OPERATION requires target_id; kind ESCALATION
+requires target_id; kind DOCUMENTATION requires route_uri. An operation
+route with no operation identified is prose with a kind attached; an
+escalation with no named target is the 'escalate to someone' non-answer
 FC02-R031 exists to replace; a documentation route is nothing but its route.
 They live in this annotation rather than in an allOf/if/then block because
 internal/semantics/fc02's document loader implements a deliberate SUBSET of
@@ -91,6 +94,12 @@ class NextActionRef:
             require_str("route_uri", self.route_uri)
             if _ROUTE_URI_PATTERN.search(self.route_uri) is None:
                 raise ContractViolation("route_uri: does not match pattern")
+        if self.kind == "OPERATION" and self.target_id is None:
+            raise ContractViolation("target_id: required when kind is OPERATION")
+        if self.kind == "ESCALATION" and self.target_id is None:
+            raise ContractViolation("target_id: required when kind is ESCALATION")
+        if self.kind == "DOCUMENTATION" and self.route_uri is None:
+            raise ContractViolation("route_uri: required when kind is DOCUMENTATION")
 
     def to_dict(self) -> Dict[str, Any]:
         """The JSON object form: members in schema order, absent optionals omitted."""

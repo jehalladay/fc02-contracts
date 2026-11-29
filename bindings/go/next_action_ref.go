@@ -32,11 +32,14 @@ import (
 // that fact.
 // Source: schema/next-action-ref.schema.json ($id https://github.com/jehalladay/fc02-contracts/schema/next-action-ref.schema.json).
 // Normative note carried from the schema: THREE PER-KIND REQUIREMENTS ARE
-// NORMATIVE AND ARE NOT EXPRESSED IN THIS DOCUMENT, so read them here and
-// enforce them in your binding: kind OPERATION requires target_id; kind
-// ESCALATION requires target_id; kind DOCUMENTATION requires route_uri. An
-// operation route with no operation identified is prose with a kind attached;
-// an escalation with no named target is the 'escalate to someone' non-answer
+// NORMATIVE AND ARE NOT JSON SCHEMA ASSERTIONS; the x-fc02-requires-when
+// annotation at the root of this document states them as data, and the
+// generated Go and Python bindings enforce them (a binding that enforces them
+// rejects what the schema alone accepts, and fixtures/v1 records that as
+// binding_verdict REJECT): kind OPERATION requires target_id; kind ESCALATION
+// requires target_id; kind DOCUMENTATION requires route_uri. An operation
+// route with no operation identified is prose with a kind attached; an
+// escalation with no named target is the 'escalate to someone' non-answer
 // FC02-R031 exists to replace; a documentation route is nothing but its route.
 // They live in this annotation rather than in an allOf/if/then block because
 // internal/semantics/fc02's document loader implements a deliberate SUBSET of
@@ -87,6 +90,15 @@ func (v NextActionRef) Validate() error {
 		if !nextActionRefRouteURIPattern.MatchString(*v.RouteURI) {
 			return errors.New("route_uri: does not match pattern")
 		}
+	}
+	if v.Kind == "OPERATION" && v.TargetID == nil {
+		return errors.New("target_id: required when kind is OPERATION")
+	}
+	if v.Kind == "ESCALATION" && v.TargetID == nil {
+		return errors.New("target_id: required when kind is ESCALATION")
+	}
+	if v.Kind == "DOCUMENTATION" && v.RouteURI == nil {
+		return errors.New("route_uri: required when kind is DOCUMENTATION")
 	}
 	return nil
 }

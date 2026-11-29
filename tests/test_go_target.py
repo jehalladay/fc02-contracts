@@ -86,6 +86,15 @@ class RealTree(unittest.TestCase):
         ent = files[os.path.join("bindings", "go", "entity_ref.go")]
         self.assertIn("utf8.RuneCountInString(v.Kind) < 1", ent)
 
+    def test_per_kind_member_rules_are_emitted_in_go(self):
+        nar = gt.generate(ROOT)[os.path.join("bindings", "go", "next_action_ref.go")]
+        self.assertIn('if v.Kind == "OPERATION" && v.TargetID == nil {', nar)
+        self.assertIn('if v.Kind == "ESCALATION" && v.TargetID == nil {', nar)
+        self.assertIn('if v.Kind == "DOCUMENTATION" && v.RouteURI == nil {', nar)
+        self.assertIn("route_uri: required when kind is DOCUMENTATION", nar)
+        other = gt.generate(ROOT)[os.path.join("bindings", "go", "entity_ref.go")]
+        self.assertNotIn("required when", other)
+
     def test_ref_members_validate_through_the_referenced_type(self):
         nar = gt.generate(ROOT)[os.path.join("bindings", "go", "next_action_ref.go")]
         self.assertIn("v.SemanticOwner.Validate()", nar)
@@ -182,6 +191,20 @@ class Refusals(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertIn("unsupported keyword allOf", out)
         self.assertFalse(os.path.exists(os.path.join(self.tmp, "bindings")))
+
+    def test_requires_when_naming_an_unknown_member_is_refused(self):
+        self._edit("next-action-ref.schema.json",
+                   lambda d: d["x-fc02-requires-when"]["requires"].update({"OPERATION": ["nope"]}))
+        code, out = _run([self.tmp])
+        self.assertEqual(code, 1)
+        self.assertIn("names unknown member 'nope'", out)
+
+    def test_requires_when_selector_must_be_a_required_string_member(self):
+        self._edit("next-action-ref.schema.json",
+                   lambda d: d["x-fc02-requires-when"].update({"member": "target_id"}))
+        code, out = _run([self.tmp])
+        self.assertEqual(code, 1)
+        self.assertIn("is not a required string property", out)
 
     def test_unsupported_property_type_is_refused(self):
         self._edit("entity-ref.schema.json", lambda d: d["properties"]["id"].update({"type": "array"}))

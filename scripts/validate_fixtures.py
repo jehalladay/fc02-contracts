@@ -29,7 +29,7 @@ REQUIREMENT_RE = re.compile(r"^FC02-R\d{3}(-[a-z0-9]+)?$")
 VERDICTS = ("ACCEPT", "REJECT", "UNKNOWN_RAW")
 ANNOTATIONS = frozenset((
     "$schema", "$id", "title", "description", "$comment", "examples",
-    "default", OWNER_KEY,
+    "default", OWNER_KEY, "x-fc02-requires-when",
 ))
 ASSERTIONS = frozenset((
     "type", "required", "properties", "additionalProperties", "minLength",

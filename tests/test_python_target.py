@@ -216,6 +216,7 @@ class Behaviour(unittest.TestCase):
             "kind": "OPERATION",
             "code": "forge.gate.rerun",
             "semantic_owner": {"owner_id": "forge", "domain": "build, test, artifact"},
+            "target_id": "forge.gate.rerun",
             "route_uri": "https://example.invalid/routes/rerun",
         }
         value = fc.decode_next_action_ref(json.dumps(doc))
@@ -256,15 +257,16 @@ class Behaviour(unittest.TestCase):
 class FixtureCorpus(unittest.TestCase):
     """fixtures/v1 driven through the committed binding: the Python leg of FC02-D01 s.4 item 3.
 
-    The binding answers for the schema subset, so its verdict must equal expected.schema_valid
-    for every fixture. expected.binding_verdict is recorded separately by the corpus and is
-    not asserted here: the per-kind member rules it encodes live outside the schema document.
+    The binding answers for the schema subset plus the x-fc02-requires-when per-kind rules, so its
+    verdict must equal expected.binding_verdict: REJECT is refused; ACCEPT and UNKNOWN_RAW decode
+    (UNKNOWN_RAW is an open-string kind outside the closed set, preserved verbatim, not refused).
+    A document the schema itself refuses is never accepted.
     """
 
-    def test_every_fixture_input_decodes_as_its_expected_schema_verdict(self):
+    def test_every_fixture_input_decodes_as_its_expected_binding_verdict(self):
         fc = _binding()
         corpus = os.path.join(ROOT, "fixtures", "v1")
-        seen = 0
+        seen = rejected_by_binding_only = 0
         for dirpath, _dirs, names in sorted(os.walk(corpus)):
             for name in sorted(names):
                 if not name.endswith(".json"):
@@ -277,11 +279,30 @@ class FixtureCorpus(unittest.TestCase):
                     accepted = True
                 except fc.ContractViolation as exc:
                     detail, accepted = str(exc), False
-                self.assertEqual(accepted, doc["expected"]["schema_valid"], "%s: %s" % (doc["fixture_id"], detail))
+                verdict = doc["expected"]["binding_verdict"]
+                self.assertEqual(accepted, verdict != "REJECT", "%s: %s" % (doc["fixture_id"], detail))
+                if not doc["expected"]["schema_valid"]:
+                    self.assertFalse(accepted, doc["fixture_id"])
+                elif not accepted:
+                    rejected_by_binding_only += 1
                 if accepted:
                     self.assertEqual(detail, doc["input"], doc["fixture_id"])
                 seen += 1
         self.assertGreaterEqual(seen, 8)
+        self.assertEqual(rejected_by_binding_only, 3)
+
+    def test_per_kind_member_rules_name_the_missing_member(self):
+        fc = _binding()
+        base = {"schema_id": "https://github.com/jehalladay/fc02-contracts/schema/next-action-ref.schema.json",
+                "code": "a.b", "semantic_owner": {"owner_id": "o", "domain": "d"}}
+        cases = (("OPERATION", "target_id", {"target_id": "x"}), ("ESCALATION", "target_id", {"target_id": "x"}),
+                 ("DOCUMENTATION", "route_uri", {"route_uri": "https://x.example/a"}))
+        for kind, member, fix in cases:
+            with self.assertRaises(fc.ContractViolation) as ctx:
+                fc.decode_next_action_ref(json.dumps(dict(base, kind=kind)))
+            self.assertEqual(str(ctx.exception), "%s: required when kind is %s" % (member, kind))
+            fc.decode_next_action_ref(json.dumps(dict(base, kind=kind, **fix)))
+        fc.decode_next_action_ref(json.dumps(dict(base, kind="REMEDIATION")))
 
 
 class Drift(unittest.TestCase):
@@ -358,6 +379,20 @@ class Refusals(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertIn("unsupported keyword allOf", out)
         self.assertFalse(os.path.exists(os.path.join(self.tmp, "bindings")))
+
+    def test_requires_when_naming_an_unknown_member_is_refused(self):
+        self._edit("next-action-ref.schema.json",
+                   lambda d: d["x-fc02-requires-when"]["requires"].update({"OPERATION": ["nope"]}))
+        code, out = _run([self.tmp])
+        self.assertEqual(code, 1)
+        self.assertIn("names unknown member 'nope'", out)
+
+    def test_requires_when_selector_must_be_a_required_string_member(self):
+        self._edit("next-action-ref.schema.json",
+                   lambda d: d["x-fc02-requires-when"].update({"member": "target_id"}))
+        code, out = _run([self.tmp])
+        self.assertEqual(code, 1)
+        self.assertIn("is not a required string property", out)
 
     def test_unsupported_property_type_is_refused(self):
         self._edit("entity-ref.schema.json", lambda d: d["properties"]["id"].update({"type": "array"}))
